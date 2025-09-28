@@ -1,0 +1,15 @@
+# Arquivos do sistema operacional
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Banco de dados (Se você estiver usando um SQLite local)
+*.sqlite3
+
+# Docker
+*.log

@@ -1,0 +1,4 @@
+Django
+psycopg2-binary  # Essencial para conectar ao PostgreSQL via Docker
+python-decouple  # Boa prática para gerenciar variáveis de ambiente
+djangorestframework
