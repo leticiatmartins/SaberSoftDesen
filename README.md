@@ -35,12 +35,24 @@ Os requisitos de código e testes foram validados com sucesso no ambiente Docker
 
 Para validar a implementação da História de Usuário (Cadastro/Read) e dos testes, siga os passos abaixo.
 
-### 1. Preparação do Ambiente
+### Preparação do Ambiente
+Passo 1
+````
+ python3 -m venv .venv        
+````
+Passo 2
+`````
+source .venv/bin/activate   
+`````
+Passo 3
+`````
+pip install -r requirements.txt    
+``````
 
 Certifique-se de que o Docker Desktop está rodando e, em seguida, inicie os serviços:
+Inicia o BD (PostgreSQL) e o Backend (Django) na porta 8001
 
 ```bash
-# Inicia o BD (PostgreSQL) e o Backend (Django) na porta 8001
 docker-compose up -d
 ```
 
@@ -48,16 +60,14 @@ docker-compose up -d
 
 Este comando prova que a lógica (Criação e Listagem) funciona no ambiente BD:
 ```bash
-# Executa os testes (C, R e o teste skipado)
-# RESULTADO ESPERADO: Ran 3 tests in X.XXxs - OK (skipped=1)
 docker-compose exec backend python manage.py test aluno
 ```
-### 3. Validação Manual da API (Criação e Leitura)
+Executa os testes (C, R e o teste skipado)
+RESULTADO ESPERADO: Ran 3 tests in X.XXxs - OK (skipped=1)
+### 3. Validação Manual da API (Criação)
 
 A História de Usuário é verificada pelo Status Code 201 Created na rota de cadastro:
 ```bash
-# 3a. Validação do Cadastro (POST)
-# ESPERADO: HTTP/1.1 201 Created
 curl -i -X POST http://localhost:8001/api/v1/aluno/cadastro/ \
      -H "Content-Type: application/json" \
      -d '{
@@ -68,8 +78,7 @@ curl -i -X POST http://localhost:8001/api/v1/aluno/cadastro/ \
             }
         }'
 ```
+4. Validação da Listagem (GET)
 ```bash
-# 3b. Validação da Listagem (GET)
-# ESPERADO: HTTP/1.1 200 OK (e lista o aluno cadastrado)
-curl -i -X GET http
-`
+curl -i -X GET http://localhost:8001/api/v1/aluno/
+```

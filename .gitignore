@@ -5,7 +5,7 @@
 # Python
 __pycache__/
 *.pyc
-venv/
+.venv/
 .env
 
 # Banco de dados (Se você estiver usando um SQLite local)
