@@ -10,6 +10,7 @@ __pycache__/
 
 # Banco de dados (Se você estiver usando um SQLite local)
 *.sqlite3
+*.db.sqlite3
 
 # Docker
 *.log

@@ -1,10 +1,17 @@
-# plataforma_estudos/urls.py (Principal)
 from django.contrib import admin
 from django.urls import path, include
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Inclui as rotas do seu novo app de aluno na API
-    path('api/v1/aluno/', include(('aluno.urls', 'aluno'), namespace='aluno')),
-    
+
+    # Rotas do app aluno
+    path('api/v1/', include('apps.aluno.urls')),
+
+    # JWT
+    path('api/v1/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/v1/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]

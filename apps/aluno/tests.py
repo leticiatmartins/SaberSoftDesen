@@ -39,9 +39,6 @@ class AlunoAPITest(APITestCase):
         
     # --- 2. Teste de Listagem (READ) ---
     def test_listar_alunos(self):
-        """
-        Garante que a lista de alunos pode ser acessada via GET.
-        """
         # Primeiro, cadastra um aluno para ter o que listar
         self.client.post(self.CADASTRO_URL, self.payload, format='json')
         
@@ -55,6 +52,5 @@ class AlunoAPITest(APITestCase):
 
     @unittest.skip("Funcionalidade de Login/Autenticação (WIP) será implementada na próxima fase.")
     def test_autenticacao_login_skipado(self):
-        # Se este teste fosse executado, ele testaria o login. 
-        # Mas ele será ignorado por causa do decorator @unittest.skip.
+        
         self.fail("Este teste não deve ser executado, apenas pulado (skipped).")

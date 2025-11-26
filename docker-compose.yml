@@ -2,8 +2,7 @@ version: '3.8'
 
 services:
   db:
-    # ... (Configuração do PostgreSQL, sem alterações)
-    image: postgres:14-alpine
+    image: postgres:14
     container_name: estudos_db
     restart: always
     environment:
@@ -15,23 +14,18 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
 
-  # ------------------------------------
-  # 2. SERVIÇO DO BACKEND (PYTHON/DJANGO)
-  # ------------------------------------
   backend:
-    build: . # Constrói a imagem usando o Dockerfile na raiz
+    build: .
     container_name: estudos_backend
-    # Comando de inicialização do Django, apontando para a porta 8001
-    command: sh -c "sleep 5 && python manage.py runserver --noreload 0.0.0.0:8001"
+    command: sh -c "sleep 5 && python manage.py runserver 0.0.0.0:8001"
     volumes:
-      - .:/usr/src/app # Mapeia o código local para dentro do contêiner (hot-reload)
+      - .:/usr/src/app
     ports:
-      - "8001:8000"
+      - "8001:8001"
     depends_on:
       - db
     environment:
-      # Variáveis que o Django usará para conectar ao DB:
-      DB_HOST: db        # O nome do serviço Docker 'db' é o hostname!
+      DB_HOST: db
       DB_NAME: plataforma_db
       DB_USER: userdb
       DB_PASSWORD: password123

@@ -1,20 +1,23 @@
-# Usa a imagem oficial do Python, versão 3.10, baseada em alpine (mais leve)
-FROM python:3.10-alpine
+# Imagem base recomendada para Django + PostgreSQL
+FROM python:3.10-slim
 
-# Define o diretório de trabalho dentro do contêiner
+# Evita buffer no log
+ENV PYTHONUNBUFFERED=1
+
+# Diretório de trabalho
 WORKDIR /usr/src/app
 
-# Instala dependências do sistema
-RUN apk update \ 
-    && apk add postgresql-dev gcc python3-dev musl-dev 
+# Instala dependências do sistema para compilar psycopg2 e outros
+RUN apt-get update && \
+    apt-get install -y gcc libpq-dev python3-dev && \
+    apt-get clean
 
-# Copia o arquivo de requisitos e instala as dependências
-# ESTAS DUAS INSTRUÇÕES DEVEM ESTAR SEPARADAS DA ANTERIOR!
-COPY requirements.txt ./
+# Copia e instala dependências Python antes do resto do projeto
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copia o restante do código da sua aplicação para o contêiner
+# Copia o código da aplicação
 COPY . .
 
-# Define a porta que o Django usará
-EXPOSE 8000
+# Expõe a porta usada pelo Django
+EXPOSE 8001

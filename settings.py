@@ -1,18 +1,13 @@
-# settings.py
+import os
 
-import os # <-- IMPORTANTE!
-
-# ... outras configurações
 
 DATABASES = {
     'default': {
-        # *** ESTE É O DRIVER DO POSTGRESQL! ***
-        'ENGINE': 'django.db.backends.postgresql', 
-        
-        'NAME': os.environ.get('DB_NAME', 'plataforma_db'),
-        'USER': os.environ.get('DB_USER', 'userdb'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'password123'),
-        'HOST': os.environ.get('DB_HOST', 'db'), 
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'sabersoft',
+        'USER': 'postgres',
+        'PASSWORD': 'SUA_SENHA_AQUI',
+        'HOST': 'localhost',
         'PORT': '5432',
     }
 }
